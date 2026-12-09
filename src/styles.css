@@ -1626,7 +1626,23 @@ p {
 
 /* ---------- pub front drawing ---------- */
 
-.pubfront :is(rect, path, line, ellipse) {
+.pubfront-wrap {
+  position: relative;
+  /* fast taps are for Lily, not for zooming */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pubfront {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* the line drawing; Lily keeps her own colours (:where keeps this rule as light as before) */
+.pubfront :is(rect, path, line, ellipse):where(:not(.lily *)) {
   fill: none;
   stroke: currentColor;
   stroke-width: 0.9;
@@ -1696,6 +1712,77 @@ p {
     transform: scaleY(1.06);
     opacity: 0.95;
   }
+}
+
+/* Lily, in the window (see Lily.tsx) */
+.lily__eye,
+.lily__ear {
+  transform-box: fill-box;
+}
+
+.lily__eye {
+  transform-origin: 50% 50%;
+}
+
+.lily__ear--l {
+  transform-origin: 60% 100%;
+}
+
+.lily__ear--r {
+  transform-origin: 40% 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-up .lily__eye {
+    animation: lily-blink 2.6s 0.9s infinite;
+  }
+
+  .is-up .lily__ear--r {
+    animation: lily-twitch 0.5s 0.5s 2;
+  }
+}
+
+@keyframes lily-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes lily-twitch {
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+.lily__woof {
+  position: absolute;
+  z-index: 2;
+  padding: 0.55em 0.85em;
+  border-radius: 1em 1em 1em 0.2em;
+  background: var(--ink);
+  color: var(--paper);
+  font: 700 clamp(12px, 0.6rem + 0.5vw, 15px) / 1 var(--serif);
+  white-space: nowrap;
+  transform-origin: 0% 100%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px) scale(0.6);
+  transition:
+    opacity 0.15s,
+    transform 0.15s;
+}
+
+.lily__woof.is-up {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.2s 0.35s,
+    transform 0.35s 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 
 /* ---------- footer ---------- */

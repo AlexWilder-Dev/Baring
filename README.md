@@ -20,6 +20,9 @@ Live: https://alexwilder-dev.github.io/Baring/
   including the 12.5% service charge, then fills in an enquiry.
 - The pub, the room, sourcing and recognition; hours, getting here, contact.
 
+Tap the drawing of the pub front five times within a second, and Lily the pomsky pops up in the window to
+the right of the door to say woof.
+
 ## Updating the menus
 
 All content is in `src/data/baring.ts`: menus, drinks, hours, contact details, private dining, press
